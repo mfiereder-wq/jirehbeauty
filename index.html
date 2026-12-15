@@ -4435,6 +4435,12 @@ mobileQuickBar.classList.toggle('visible', heroBottom < 0 && burgerVisible && !d
 4. Portfolio Gallery & Lightbox
 ---------------------------------------------------- */
 var galleryItemsData = [
+{ img: "assets/gallery-pink-bow-thumb.webp", full: "assets/gallery-pink-bow.webp", tag: "Nail Art", desc: "Zartrosa mit Schleifen-Detail" },
+{ img: "assets/gallery-burgundy-gloss-thumb.webp", full: "assets/gallery-burgundy-gloss.webp", tag: "Gellack", desc: "Burgunderrot in Hochglanz" },
+{ img: "assets/gallery-red-french-thumb.webp", full: "assets/gallery-red-french.webp", tag: "Kunstnägel", desc: "Rote French-Spitzen mit Glitzer" },
+{ img: "assets/gallery-lash-extensions-thumb.webp", full: "assets/gallery-lash-extensions.webp", tag: "Wimpern", desc: "Volumen-Wimpernextension" },
+{ img: "assets/gallery-glitter-french-thumb.webp", full: "assets/gallery-glitter-french.webp", tag: "Kunstnägel", desc: "Nude mit rotem Glitzer-French" },
+{ img: "assets/gallery-rose-set-thumb.webp", full: "assets/gallery-rose-set.webp", tag: "Nail Art", desc: "Rosé-Set mit Schleifen-Akzent" },
 { img: "v1779219917/IMG-20260428-WA0046_cor7wy.jpg", tag: "Nail Art", desc: "Chrom & Feine Akzente" },
 { img: "v1779219917/IMG-20260428-WA0052_cdldfo.jpg", tag: "Kunstnägel", desc: "Neusatz Gel Elegance" },
 { img: "v1779219916/IMG-20260428-WA0051_uuggvu.jpg", tag: "Design", desc: "Perfekt geformte Mandelnägel" },
@@ -4454,9 +4460,11 @@ var baseCdn = "https://res.cloudinary.com/dtzpydtdg/image/upload/f_auto,q_auto,w
 var fullCdn = "https://res.cloudinary.com/dtzpydtdg/image/upload/f_auto,q_auto,w_1400/";
 if (!track) return;
 track.innerHTML = galleryItemsData.map(function(item, idx) {
-return '<div class="gallery-item" onclick="openLightbox(\'' + fullCdn + item.img + '\', \'' + item.tag + ' – ' + item.desc + '\')">' +
+var thumbSrc = item.full ? item.img : baseCdn + item.img;
+var fullSrc = item.full || (fullCdn + item.img);
+return '<div class="gallery-item" onclick="openLightbox(\'' + fullSrc + '\', \'' + item.tag + ' – ' + item.desc + '\')">' +
 '<div class="gallery-photo-box">' +
-'<img src="' + baseCdn + item.img + '" alt="' + item.tag + '" loading="lazy" />' +
+'<img src="' + thumbSrc + '" alt="' + item.tag + '" loading="lazy" />' +
 '<span class="gallery-overlay-badge">' + item.tag + '</span>' +
 '</div>' +
 '<div class="gallery-caption">' +
